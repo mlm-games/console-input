@@ -25,6 +25,9 @@ pub const ERR_NO_CONTROLLER: i8 = -1;
 pub const ERR_NOT_READY: i8 = -2;
 pub const ERR_TRANSFER: i8 = -3;
 
+pub mod bindings;
+pub use bindings::*;
+
 pub const CHANNELS: usize = 4;
 
 #[repr(C)]
@@ -40,7 +43,10 @@ pub struct PadStatus {
     pub analog_a: u8,
     pub analog_b: u8,
     pub err: i8,
+    pub ext_button: u32,
 }
+
+const _: () = assert!(core::mem::size_of::<PadStatus>() == 16);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ClampRegion {
@@ -107,6 +113,7 @@ pub fn merge_virtual_status(status: &mut PadStatus, virtual_status: &PadStatus) 
     status.trigger_right = status.trigger_right.max(virtual_status.trigger_right);
     status.analog_a = status.analog_a.max(virtual_status.analog_a);
     status.analog_b = status.analog_b.max(virtual_status.analog_b);
+    status.ext_button |= virtual_status.ext_button;
 }
 
 /// One-shot host pad latch: `set` records the current host pad and latches
@@ -162,11 +169,7 @@ pub fn apply_deadzone_i8(value: i8, dead_zone: i8) -> i8 {
 }
 
 pub fn apply_deadzone_f32(value: f32, dead_zone: f32) -> f32 {
-    if value.abs() <= dead_zone {
-        0.0
-    } else {
-        value
-    }
+    if value.abs() <= dead_zone { 0.0 } else { value }
 }
 
 pub fn axis_f32_to_i8(value: f32) -> i8 {
@@ -275,23 +278,44 @@ pub fn clamp_status(status: &mut PadStatus, region: &ClampRegion) {
         region.xy_substick,
         region.min_substick,
     );
-    clamp_trigger(&mut status.trigger_left, region.min_trigger, region.max_trigger);
-    clamp_trigger(&mut status.trigger_right, region.min_trigger, region.max_trigger);
+    clamp_trigger(
+        &mut status.trigger_left,
+        region.min_trigger,
+        region.max_trigger,
+    );
+    clamp_trigger(
+        &mut status.trigger_right,
+        region.min_trigger,
+        region.max_trigger,
+    );
 }
 
 pub fn clamp_status_circle(status: &mut PadStatus, region: &ClampRegion) {
     if status.err != ERR_NONE {
         return;
     }
-    clamp_circle(&mut status.stick_x, &mut status.stick_y, region.rad_stick, region.min_stick);
+    clamp_circle(
+        &mut status.stick_x,
+        &mut status.stick_y,
+        region.rad_stick,
+        region.min_stick,
+    );
     clamp_circle(
         &mut status.substick_x,
         &mut status.substick_y,
         region.rad_substick,
         region.min_substick,
     );
-    clamp_trigger(&mut status.trigger_left, region.min_trigger, region.max_trigger);
-    clamp_trigger(&mut status.trigger_right, region.min_trigger, region.max_trigger);
+    clamp_trigger(
+        &mut status.trigger_left,
+        region.min_trigger,
+        region.max_trigger,
+    );
+    clamp_trigger(
+        &mut status.trigger_right,
+        region.min_trigger,
+        region.max_trigger,
+    );
 }
 
 pub fn clamp_all(statuses: &mut [PadStatus], region: &ClampRegion) {
