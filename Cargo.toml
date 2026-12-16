@@ -1,0 +1,11 @@
+[package]
+name = "console-input"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MPL-2.0"
+description = "GameCube pad state, virtual-pad merge, deadzones and clamp regions"
+repository = "https://github.com/mlm-games/console-input"
+readme = "README.md"
+
+[dependencies]
