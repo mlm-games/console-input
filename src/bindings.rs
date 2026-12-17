@@ -396,7 +396,7 @@ impl DeviceMapping {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct NativePadState {
     pub buttons: u32,
     pub axes: [f32; 6],
