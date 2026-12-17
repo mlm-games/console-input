@@ -139,6 +139,9 @@ impl HostPadLatch {
             Some(status) => {
                 self.pad = Some(*status);
                 self.presses.button |= status.button;
+                self.presses.ext_button |= status.ext_button;
+                self.presses.analog_a = self.presses.analog_a.max(status.analog_a);
+                self.presses.analog_b = self.presses.analog_b.max(status.analog_b);
                 self.presses.trigger_left = self.presses.trigger_left.max(status.trigger_left);
                 self.presses.trigger_right = self.presses.trigger_right.max(status.trigger_right);
             }
