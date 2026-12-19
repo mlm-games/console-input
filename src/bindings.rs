@@ -441,7 +441,10 @@ pub fn map_gamepad(mapping: &DeviceMapping, state: &NativePadState) -> PadStatus
         err: 0,
         ..PadStatus::default()
     };
-    for (bit, native) in [4, 5, 15, 21, 22, 23, 24, 25, 16, 17, 18, 19, 8, 7, 20].into_iter().enumerate() {
+    for (bit, native) in [4, 5, 15, 21, 22, 23, 24, 25, 16, 17, 18, 19, 8, 7, 20]
+        .into_iter()
+        .enumerate()
+    {
         if state.button(native) {
             status.ext_button |= 1 << (13 + bit);
         }
