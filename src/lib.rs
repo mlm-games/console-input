@@ -26,6 +26,7 @@ pub const ERR_NOT_READY: i8 = -2;
 pub const ERR_TRANSFER: i8 = -3;
 
 pub mod bindings;
+pub mod n3ds;
 pub mod n64;
 pub use bindings::*;
 
