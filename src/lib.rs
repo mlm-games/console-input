@@ -29,6 +29,7 @@ pub mod bindings;
 pub mod n3ds;
 pub mod n64;
 pub mod nx;
+pub mod wiiu;
 pub use bindings::*;
 
 pub const CHANNELS: usize = 4;
