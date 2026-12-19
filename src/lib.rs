@@ -28,6 +28,7 @@ pub const ERR_TRANSFER: i8 = -3;
 pub mod bindings;
 pub mod n3ds;
 pub mod n64;
+pub mod nx;
 pub use bindings::*;
 
 pub const CHANNELS: usize = 4;
